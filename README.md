@@ -6,17 +6,18 @@ Versão atualizada em 2026 a partir do modelo de [Matheus Albino](https://pt.ove
 
 ## Formatos
 
-A FEA-RP aceita dois formatos, escolhidos no início de `main.tex`:
+A FEA-RP aceita dois formatos, escolhidos pela opção da classe na primeira linha de `main.tex`:
 
 ```latex
-% \formatoartigosfalse % Formato tradicional
-\formatoartigostrue  % Formato de artigos
+\documentclass[ppgcc, artigos]{config/fearp} % Formato de artigos
+\documentclass[ppgcc]{config/fearp}          % Formato tradicional
 ```
 
 | | Tradicional | Artigos |
 |---|---|---|
 | Resumo, abstract e sumário | Gerais (`main.tex`) | Gerais, contemplando todos os artigos (`main.tex`) |
 | Introdução geral | — | `introducao_geral.tex`, com referências próprias |
+| Listas de ilustrações, tabelas e quadros | Únicas | Separadas por artigo, com numeração própria |
 | Corpo | `tese1.tex` (capítulos) | `tese1.tex`, `tese2.tex`, ...: cada artigo é um capítulo com título, resumo, introdução, referencial, hipóteses, metodologia, resultados, conclusão e referências |
 | Conclusão geral | — | `conclusao_geral.tex` |
 | Referências finais | Todas as citações | Introdução geral + conclusão geral |
@@ -25,20 +26,23 @@ Em `tese1.tex` e `tese2.tex`, usar `\capitulo`, `\secao` e `\subsecao` no lugar 
 
 No formato de artigos, cada parte é incluída com `\include` e gera um arquivo `<parte>-ref.aux`, que o BibTeX processa separadamente. O latexmk (usado pelo Overleaf) faz isso automaticamente; compilando à mão, rodar `bibtex` em cada `*-ref.aux`.
 
-Rótulos (`\label`) levam o prefixo da parte (`t1:`, `t2:`) para não se repetirem entre artigos. A numeração das hipóteses recomeça em cada artigo.
+No formato de artigos, cada artigo recomeça a numeração de figuras, tabelas, quadros e hipóteses (Figura 1, Tabela 1, H1 em cada artigo), e as listas de ilustrações, tabelas e quadros são separadas por artigo, sob o título curto dado em `\artigo[Título curto]{Título}{Resumo}{Palavras-chave}`. Um artigo sem tabelas não aparece na lista de tabelas. Figuras e tabelas dos apêndices formam um grupo próprio. A lista de siglas é escrita à mão em `config/listas.tex`, com um exemplo separado por artigo.
+
+Rótulos (`\label`) levam o prefixo da parte (`t1:`, `t2:`) para não se repetirem entre artigos.
 
 ## Estrutura
 
 ```
 .
-├── main.tex                 # Formato, dados do trabalho, pré-textuais, resumo geral, sumário e apêndices
+├── main.tex                 # Formato, dados do trabalho, pré-textuais, resumo e abstract gerais, partes do texto e apêndices
 ├── introducao_geral.tex     # Introdução geral (formato de artigos)
 ├── tese1.tex                # Trabalho (tradicional) ou primeiro artigo, com exemplos de citação, tabela, quadro, figura, equação e hipótese
 ├── tese2.tex                # Segundo artigo (texto de preenchimento)
 ├── conclusao_geral.tex      # Conclusão geral (formato de artigos)
 ├── references.bib           # Referências (BibTeX)
 ├── config/
-│   ├── fearp.cls            # Classe do documento (baseada no abnTeX2)
+│   ├── fearp.cls            # Classe (abnTeX2): pacotes, citações, dados do PDF e comandos dos dois formatos
+│   ├── listas.tex           # Listas de ilustrações, tabelas, quadros e siglas e sumário
 │   ├── versocapa.tex        # Verso da capa (dirigentes da USP e da FEA-RP)
 │   ├── fichacatalografica.tex
 │   └── folhaaprovacao.tex   # Não é mais exigida (2026); mantida comentada em main.tex
@@ -50,7 +54,7 @@ Para um terceiro artigo, criar `tese3.tex`, `figuras/tese3/` e `tabelas/tese3/` 
 
 ## Como usar
 
-1. Escolher o formato em `main.tex`.
+1. Escolher o formato na primeira linha de `main.tex`.
 2. Preencher em `main.tex`: autor, título, orientador, coorientador, preâmbulo, título em inglês, palavras-chave, resumo e abstract.
 3. Conferir em `config/versocapa.tex` os nomes dos dirigentes (reitor, diretor, chefe de departamento e coordenador do programa) e em `config/fichacatalografica.tex` o tipo de trabalho (Tese ou Dissertação) e a agência de fomento.
 4. Escrever o texto em `tese1.tex` (e, no formato de artigos, nos demais arquivos).
