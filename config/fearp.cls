@@ -2,6 +2,9 @@
 %% Faculdade de Economia, Administração e Contabilidade de Ribeirão 
 %% Preto - Universidade de São Paulo. 
 %%
+%% Confira se as normas foram atualizadas em: https://www.bcrp.prefeiturarp.usp.br/serv5-norma.asp
+%%
+%%
 %% This work may be distributed and/or modified under the
 %% conditions of the LaTeX Project Public License, either version 1.3
 %% of this license or (at your option) any later version.
@@ -12,12 +15,12 @@
 %%
 %% This work has the LPPL maintenance status `maintained'.
 %%
-%% The Current Maintainer of this work is Matheus Alves Albino, maalbino@fearp.usp.br
+%% The Current Maintainer of this work is Ricardo Theodoro, rtheodoro@usp.br
 %%
 %% Further information about abnTeX2 are available on http://abntex2.googlecode.com/
 
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesClass{config/fearp}[2017/12/10 v. 0.29 Modelo da FEA-RP/USP baseado em abnTeX2]
+\ProvidesClass{config/fearp}[2026/12/15 v. 0.1 Modelo da FEA-RP/USP baseado em abnTeX2]
 \LoadClass[12pt,openright,oneside,a4paper,chapter=TITLE]{abntex2}
 % ----------------------------------------------------------------------------%
 %         PACOTES ESSENCIAIS                                                  %

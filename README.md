@@ -2,7 +2,9 @@
 
 Modelo de trabalho acadêmico (tese, dissertação e trabalhos monográficos) da Faculdade de Economia, Administração e Contabilidade de Ribeirão Preto (FEA-RP/USP), em conformidade com a ABNT NBR 14724:2011 e as Diretrizes para Apresentação de Dissertações e Teses da USP.
 
-Versão atualizada em 2026 a partir do modelo de [Matheus Albino](https://pt.overleaf.com/latex/templates/modelo-de-trabalho-academico-da-fea-rp-v-0-dot-2/ycwszmgsrfch), com base na estrutura de uma tese defendida no PPGCC/FEA-RP.
+Versão atualizada em 12/2026 a partir do modelo de [Matheus Albino](https://pt.overleaf.com/latex/templates/modelo-de-trabalho-academico-da-fea-rp-v-0-dot-2/ycwszmgsrfch), com base na estrutura de uma tese defendida no PPGCC/FEA-RP.
+
+Confira atualizações das normas em [Biblioteca Central USP-RP](https://www.bcrp.prefeiturarp.usp.br/serv5-norma.asp)
 
 ## Formatos
 
@@ -74,3 +76,10 @@ Para um terceiro artigo, criar `tese3.tex`, `figuras/tese3/` e `tabelas/tese3/` 
 ## Licença
 
 LaTeX Project Public License (LPPL), versão 1.3 ou posterior, conforme `config/fearp.cls`.
+
+## Autor
+Ricardo Theodoro
+E-mail: rtheodoro@usp.br
+LinkedIn: [https://www.linkedin.com/in/rtheodoro/](https://www.linkedin.com/in/rtheodoro/)
+Twitter: [https://x.com/rxtheodoro](https://x.com/rxtheodoro)
+Github: [https://github.com/rtheodoro](https://github.com/rtheodoro)
