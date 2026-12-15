@@ -88,8 +88,6 @@ O modelo segue as [Diretrizes para apresentação de dissertações e teses da U
 | Folha de aprovação | Obrigatória | Não incluída (`config/folhaaprovacao.tex` comentado em `main.tex`) |
 | Orientadores na capa | Não constam entre os elementos da capa | Constam na capa |
 | Fonte da natureza do trabalho e dos orientadores (capa e folha de rosto) | Tamanho 12; tamanho menor só para citações longas, notas, paginação, ficha, legendas e fontes | 10 pt, para que nomes longos caibam em uma linha (`\fontefolharosto` em `config/fearp.cls`) |
-| Título na capa e na folha de rosto | Em negrito | Sem negrito |
-| Agradecimento à CAPES | Nos agradecimentos | No verso da folha de rosto (`config/fichacatalografica.tex`) |
 | Palavras-chave no resumo | Separadas e terminadas por ponto | Numeradas, como na ficha catalográfica |
 | Formato de artigos | Não tratado | Regra do programa (ver [Formatos](#formatos)) |
 
