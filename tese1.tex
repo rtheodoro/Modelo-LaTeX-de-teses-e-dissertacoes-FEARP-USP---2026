@@ -1,0 +1,166 @@
+% ----------------------------------------------------------------------------%
+%         ARTIGO/ITEM 1                                                        %
+% ----------------------------------------------------------------------------%
+% Formato tradicional: este arquivo é o trabalho inteiro.
+% Formato de artigos: este arquivo é o primeiro artigo.
+% Figuras em figuras/tese1/ e tabelas em tabelas/tese1/.
+% Usar \capitulo, \secao e \subsecao (ver main.tex) e rótulos com o prefixo
+% t1: para não repetir rótulos de outros artigos.
+
+% Título e resumo do artigo (ignorados no formato tradicional)
+\artigo{Título do primeiro artigo}%
+{Texto do resumo do artigo, em parágrafo único: objetivo, método, resultados e conclusão.}%
+{Palavra-chave 1. Palavra-chave 2. Palavra-chave 3}
+\label{art:tese1}
+
+% ----------------------------------------------------------------------------%
+\capitulo{Introdução}
+\label{t1:introducao}
+
+\subsubsection*{Citações}
+
+Citação indireta, com autor e ano entre parênteses: \cite{hotelling_stability_1929}.
+
+Citação com o autor no texto: \citeonline{jensen_theory_1976}.
+
+Citação com página: \cite[p.~45]{hotelling_stability_1929}. Citação de mais de uma obra: \cite{hotelling_stability_1929, jensen_theory_1976}.
+
+Citação de citação: \apud{jensen_theory_1976}{hotelling_stability_1929}.
+
+Citação direta com mais de três linhas, com recuo de 4 cm e fonte menor:
+
+\begin{citacao}
+Texto da citação direta longa, transcrito do original. Texto da citação direta longa, transcrito do original. Texto da citação direta longa, transcrito do original \cite[p.~41]{hotelling_stability_1929}.
+\end{citacao}
+
+\subsubsection*{Notas de rodapé e listas}
+
+Texto com nota de rodapé\footnote{Texto da nota de rodapé.}. Exemplo de lista:
+
+\begin{alineas}
+  \item primeiro item;
+  \item segundo item.
+\end{alineas}
+
+% ----------------------------------------------------------------------------%
+\capitulo{Referencial Teórico}
+\label{t1:referencial}
+
+\secao{Seção do referencial}
+\label{t1:referencial-1}
+
+Texto da seção.
+
+\subsecao{Subseção do referencial}
+\label{t1:referencial-1-1}
+
+Texto da subseção. Exemplo de equação numerada, referenciada como Equação~\eqref{t1:eq-exemplo}:
+
+\begin{equation}
+  y_{it} = \beta_0 + \beta_1 x_{it} + \varepsilon_{it}
+  \label{t1:eq-exemplo}
+\end{equation}
+
+% ----------------------------------------------------------------------------%
+\capitulo{Hipóteses}
+\label{t1:hipoteses}
+
+Texto que fundamenta a primeira hipótese.
+
+\begin{hipotese}{t1:hip-1}{Nome da primeira hipótese}
+Enunciado da primeira hipótese.
+\end{hipotese}
+
+Texto que fundamenta a segunda hipótese.
+
+\begin{hipotese}{t1:hip-2}{Nome da segunda hipótese}
+Enunciado da segunda hipótese.
+\end{hipotese}
+
+As hipóteses~\ref{t1:hip-1} e~\ref{t1:hip-2} são testadas conforme a Seção~\ref{t1:procedimentos}.
+
+% ----------------------------------------------------------------------------%
+\capitulo{Metodologia}
+\label{t1:metodologia}
+
+\secao{Dados e período de análise}
+\label{t1:dados}
+
+\subsubsection*{Tabela}
+
+As tabelas geradas pelos scripts ficam em \texttt{tabelas/tese1/} e são incluídas com \verb|\input|, como a Tabela~\ref{t1:tab-exemplo}.
+
+\input{tabelas/tese1/tab_exemplo}
+
+\subsubsection*{Quadro}
+
+Quadros apresentam informações textuais, como o Quadro~\ref{t1:qua-exemplo}.
+
+\begin{quadro}[H]
+  \centering
+  \caption{Título do quadro}
+  \label{t1:qua-exemplo}
+  \footnotesize
+  \begin{tabular}{|p{4cm}|p{8cm}|}
+    \hline
+    \textbf{Variável} & \textbf{Descrição} \\ \hline
+    Variável 1 & Descrição da variável 1 \\ \hline
+    Variável 2 & Descrição da variável 2 \\ \hline
+  \end{tabular}
+  \fonte{Elaborado pelo autor.}
+\end{quadro}
+
+\secao{Procedimentos de análise}
+\label{t1:procedimentos}
+
+Texto sobre os procedimentos de análise.
+
+% ----------------------------------------------------------------------------%
+\capitulo{Resultados}
+\label{t1:resultados}
+
+\secao{Seção de resultados}
+\label{t1:resultados-1}
+
+\subsubsection*{Figura}
+
+As figuras ficam em \texttt{figuras/tese1/}, como a Figura~\ref{t1:fig-exemplo}.
+
+\begin{figure}[H]
+  \centering
+  % Substituir example-image (pacote mwe) por figuras/tese1/nome_da_figura.pdf
+  \includegraphics[width=0.6\linewidth]{example-image}
+  \caption{Título da figura}
+  \label{t1:fig-exemplo}
+  \fonte{Elaborado pelo autor.}
+\end{figure}
+
+\subsubsection*{Figura com painéis}
+
+Exemplo de figura com dois painéis (Figura~\ref{t1:fig-paineis}).
+
+\begin{figure}[H]
+  \centering
+  \begin{subfigure}{0.48\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{example-image-a}
+    \caption{Painel A}
+  \end{subfigure}\hfill
+  \begin{subfigure}{0.48\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{example-image-b}
+    \caption{Painel B}
+  \end{subfigure}
+  \caption{Título da figura com painéis}
+  \label{t1:fig-paineis}
+  \fonte{Elaborado pelo autor.}
+\end{figure}
+
+% ----------------------------------------------------------------------------%
+\capitulo{Conclusão}
+\label{t1:conclusao}
+
+Texto da conclusão: resposta ao problema de pesquisa, contribuições, limitações e sugestões de pesquisa futura.
+
+% Referências do artigo (só no formato de artigos)
+\referencias{tese1}

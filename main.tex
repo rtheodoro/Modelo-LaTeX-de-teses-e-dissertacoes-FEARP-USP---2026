@@ -7,6 +7,16 @@
 % ---------------------------------------------------------
 %\documentclass[blind, ppgcc]{config/fearp} %imprime versões da capa e da folha de rosto sem as informações do nomedo autor e orientador.
 \documentclass[ppgcc]{config/fearp} % Opção do programa: ppgcc (ver config/fearp.cls)
+% ----------------------------------------------------------------------------%
+%         FORMATO DO TRABALHO                                                 %
+% ----------------------------------------------------------------------------%
+% Tradicional: um único trabalho (tese1.tex), com referências no final.
+% Artigos: introdução geral, ao menos dois artigos (tese1.tex, tese2.tex),
+%          cada um com título, resumo e referências próprias, e conclusão geral.
+% Escolher UMA das linhas abaixo:
+\newif\ifformatoartigos
+% \formatoartigosfalse % Formato tradicional
+\formatoartigostrue  % Formato de artigos
 \autor          {Nome Completo do Autor}
 \titulo         {Título do trabalho: subtítulo}
 \data           {2026} 
@@ -20,6 +30,7 @@
 \keywords{Keyword 1}{Keyword 2}{Keyword 3}{Keyword 4}
 \usepackage{xcolor}
 \usepackage{hyperref}
+\usepackage{lipsum} % Texto de preenchimento (tese2.tex); remover quando não for mais usado
 % "nᵒ" (U+1D52) nos títulos das normas exportados do Zotero
 \DeclareUnicodeCharacter{1D52}{\textsuperscript{o}}
 % ----------------------------------------------------------------------------%
@@ -88,6 +99,74 @@
 }
 \makeatother
 % Qualquer coisa adicionar: abnt-emphasize=it
+% ----------------------------------------------------------------------------%
+%         COMANDOS PARA OS DOIS FORMATOS                                      %
+% ----------------------------------------------------------------------------%
+% Nos arquivos tese1.tex e tese2.tex, usar \capitulo, \secao e \subsecao no
+% lugar de \chapter, \section e \subsection: no formato tradicional viram
+% capítulos; no de artigos, seções dentro do capítulo de cada artigo.
+\ifformatoartigos
+  \newcommand{\capitulo}{\section}
+  \newcommand{\secao}{\subsection}
+  \newcommand{\subsecao}{\subsubsection}
+\else
+  \newcommand{\capitulo}{\chapter}
+  \newcommand{\secao}{\section}
+  \newcommand{\subsecao}{\subsection}
+\fi
+% Título e resumo de cada artigo (só aparecem no formato de artigos).
+% Uso: \artigo{Título}{Resumo}{Palavras-chave}
+\newcommand{\artigo}[3]{%
+  \ifformatoartigos
+    \chapter{#1}%
+    \setcounter{hipotese}{0}%
+    \section*{Resumo}%
+    {\SingleSpacing #2\par\vspace{\onelineskip}\noindent\textbf{Palavras-chave}: #3\par}%
+  \fi}
+% Referências de cada parte incluída com \include (formato de artigos).
+% Cada parte gera seu próprio .aux; \referencias grava um arquivo <nome>-ref.aux
+% com as citações das partes indicadas, que o BibTeX processa separadamente
+% (ver latexmkrc).
+% Uso: \referencias{tese1}                  -> seção Referências do artigo
+%      \referencias[capitulo]{a,b}           -> capítulo Referências com as
+%                                               citações das partes a e b
+\makeatletter
+\newwrite\@refaux
+\def\@primeiraparte#1,#2\@nil{#1}
+% Obra citada em mais de uma parte: define a citação uma vez só
+\ifformatoartigos
+  \let\@newl@belorig\@newl@bel
+  \def\@newl@bel#1#2#3{%
+    \def\@tipo{#1}\def\@tipob{b}%
+    \ifx\@tipo\@tipob\@ifundefined{b@#2}{\@newl@belorig{#1}{#2}{#3}}{}%
+    \else\@newl@belorig{#1}{#2}{#3}\fi}
+\fi
+\newcommand{\referencias}[2][secao]{%
+  \ifformatoartigos
+  \edef\@refnome{\@primeiraparte#2,\@nil-ref}%
+  \if@filesw
+    \immediate\openout\@refaux=\@refnome.aux
+    \immediate\write\@refaux{\relax}%
+    \immediate\write\@refaux{\string\bibstyle{abntex2-alf}}%
+    % Mesmas opções ABNT do abntex2cite (ex.: abnt-full-initials=yes)
+    \@for\@opcao:=\citeoptionlist\do{%
+      \immediate\write\@refaux{\string\citation{\@opcao}}}%
+    \immediate\write\@refaux{\string\bibdata{abntex2-options,references}}%
+    \@for\@parte:=#2\do{%
+      \immediate\write\@refaux{\string\@input{\@parte.aux}}}%
+    \immediate\closeout\@refaux
+  \fi
+  \begingroup
+  \ifthenelse{\equal{#1}{capitulo}}{}{%
+    \renewcommand{\bibsection}{%
+      \section*{\bibname}%
+      \phantomsection
+      \addcontentsline{toc}{section}{\bibname}}}%
+  \SingleSpacing
+  \@input@{\@refnome.bbl}%
+  \endgroup
+  \fi}
+\makeatother
 %------------------------------------
 % Estilo APA
 %\usepackage[natbibapa]{apacite} 
@@ -181,9 +260,9 @@ Abstract text in English, in a single paragraph, corresponding to the Portuguese
 \cleardoublepage
 
 % Lista de quadros (opcional)
-% \pdfbookmark[0]{\listtablename}{loq}
-% \listofquadros*
-% \cleardoublepage
+\pdfbookmark[0]{\listquadroname}{loq}
+\listofquadros*
+\cleardoublepage
 
 % Lista de abreviaturas e siglas (opcional)
 % \begin{siglas}
@@ -206,31 +285,29 @@ Abstract text in English, in a single paragraph, corresponding to the Portuguese
 % \section*{EXEMPLO} % Para não aparecer no sumário
 % \addcontentsline{toc}{chapter}{EXEMPLO} % Para capítulos sem numeração que aparecem no sumário
 
-% Estrutura por artigo/item: cada artigo (ou capítulo de resultados) tem
-% seu próprio arquivo wartN.tex e suas pastas figuras/artN e tabelas/artN.
-% Para tese no formato de artigos, descomentar a introdução e a conclusão gerais.
+% Cada artigo/item tem seu arquivo (tese1.tex, tese2.tex, ...) e suas pastas
+% figuras/teseN e tabelas/teseN.
 
-% \chapter{Introdução Geral}
-
-\input{wart1.tex}
-
-% \input{wart2.tex}
-
-% \chapter{Conclusão Geral}
-% Relação entre os resultados dos artigos.
+\ifformatoartigos
+  % Formato de artigos: cada parte é incluída com \include, que gera um .aux
+  % próprio; assim cada artigo tem as suas referências.
+  \include{introducao_geral}
+  \include{tese1}
+  \include{tese2}
+  \include{conclusao_geral}
+\else
+  % Formato tradicional: um único trabalho e uma lista de referências.
+  \input{tese1}
 
 % ----------------------------------------------------------------------------%
 %         ELEMENTOS PÓS-TEXTUAIS                                              %
 % ----------------------------------------------------------------------------%
-% Ver BIBLIOGRAFIA/CITAÇÕES no início deste arquivo
-
-\bibliographystyle{abntex2-alf} %abnt 
-% \bibliographystyle{abntex2-apacite} % APA
-% \bibliographystyle{vancouver} % Vancouver
-% \bibliographystyle{dcu} % Harvard
-\bibliography{references.bib}
-
-
+  \bibliographystyle{abntex2-alf} % ABNT
+  % \bibliographystyle{abntex2-apacite} % APA
+  % \bibliographystyle{vancouver} % Vancouver
+  % \bibliographystyle{dcu} % Harvard
+  \bibliography{references}
+\fi
 
 % Apêndices (elaborados pelo autor)
 \begin{apendicesenv}
@@ -238,7 +315,7 @@ Abstract text in English, in a single paragraph, corresponding to the Portuguese
 \label{apd:complementares}
 
 Tabelas e figuras complementares, incluídas da mesma forma que no texto, por exemplo:
-% \input{tabelas/art1/tab_exemplo}
+% \input{tabelas/tese1/tab_exemplo}
 
 \end{apendicesenv}
 

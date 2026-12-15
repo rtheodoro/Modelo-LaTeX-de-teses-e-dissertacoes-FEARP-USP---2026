@@ -4,30 +4,57 @@ Modelo de trabalho acadêmico (tese, dissertação e trabalhos monográficos) da
 
 Versão atualizada em 2026 a partir do modelo de [Matheus Albino](https://pt.overleaf.com/latex/templates/modelo-de-trabalho-academico-da-fea-rp-v-0-dot-2/ycwszmgsrfch), com base na estrutura de uma tese defendida no PPGCC/FEA-RP.
 
+## Formatos
+
+A FEA-RP aceita dois formatos, escolhidos no início de `main.tex`:
+
+```latex
+% \formatoartigosfalse % Formato tradicional
+\formatoartigostrue  % Formato de artigos
+```
+
+| | Tradicional | Artigos |
+|---|---|---|
+| Resumo, abstract e sumário | Gerais (`main.tex`) | Gerais, contemplando todos os artigos (`main.tex`) |
+| Introdução geral | — | `introducao_geral.tex`, com referências próprias |
+| Corpo | `tese1.tex` (capítulos) | `tese1.tex`, `tese2.tex`, ...: cada artigo é um capítulo com título, resumo, introdução, referencial, hipóteses, metodologia, resultados, conclusão e referências |
+| Conclusão geral | — | `conclusao_geral.tex` |
+| Referências finais | Todas as citações | Introdução geral + conclusão geral |
+
+Em `tese1.tex` e `tese2.tex`, usar `\capitulo`, `\secao` e `\subsecao` no lugar de `\chapter`, `\section` e `\subsection`. No formato tradicional eles viram capítulos e seções; no de artigos, seções e subseções dentro do capítulo de cada artigo. Assim, o mesmo `tese1.tex` serve aos dois formatos. O título e o resumo do artigo (`\artigo{...}{...}{...}`) e suas referências (`\referencias{tese1}`) só aparecem no formato de artigos.
+
+No formato de artigos, cada parte é incluída com `\include` e gera um arquivo `<parte>-ref.aux`, que o BibTeX processa separadamente. O latexmk (usado pelo Overleaf) faz isso automaticamente; compilando à mão, rodar `bibtex` em cada `*-ref.aux`.
+
+Rótulos (`\label`) levam o prefixo da parte (`t1:`, `t2:`) para não se repetirem entre artigos. A numeração das hipóteses recomeça em cada artigo.
+
 ## Estrutura
 
 ```
 .
-├── tese.tex                 # Arquivo principal: dados do trabalho, pré-textuais, resumo, referências e apêndices
-├── wart1.tex                # Texto do artigo/item 1 (capítulos)
+├── main.tex                 # Formato, dados do trabalho, pré-textuais, resumo geral, sumário e apêndices
+├── introducao_geral.tex     # Introdução geral (formato de artigos)
+├── tese1.tex                # Trabalho (tradicional) ou primeiro artigo, com exemplos de citação, tabela, quadro, figura, equação e hipótese
+├── tese2.tex                # Segundo artigo (texto de preenchimento)
+├── conclusao_geral.tex      # Conclusão geral (formato de artigos)
 ├── references.bib           # Referências (BibTeX)
 ├── config/
 │   ├── fearp.cls            # Classe do documento (baseada no abnTeX2)
 │   ├── versocapa.tex        # Verso da capa (dirigentes da USP e da FEA-RP)
 │   ├── fichacatalografica.tex
-│   └── folhaaprovacao.tex   # Não é mais exigida (2026); mantida comentada em tese.tex
-├── figuras/art1/            # Figuras do artigo/item 1
-└── tabelas/art1/            # Tabelas do artigo/item 1 (.tex incluídos com \input)
+│   └── folhaaprovacao.tex   # Não é mais exigida (2026); mantida comentada em main.tex
+├── figuras/tese1/, figuras/tese2/
+└── tabelas/tese1/, tabelas/tese2/
 ```
 
-Para mais de um artigo/item, criar `wart2.tex`, `figuras/art2/` e `tabelas/art2/` e descomentar `\input{wart2.tex}` em `tese.tex`.
+Para um terceiro artigo, criar `tese3.tex`, `figuras/tese3/` e `tabelas/tese3/` e acrescentar `\include{tese3}` em `main.tex`.
 
 ## Como usar
 
-1. Preencher em `tese.tex`: autor, título, orientador, coorientador, preâmbulo, título em inglês, palavras-chave, resumo e abstract.
-2. Conferir em `config/versocapa.tex` os nomes dos dirigentes (reitor, diretor, chefe de departamento e coordenador do programa) e em `config/fichacatalografica.tex` o tipo de trabalho (Tese ou Dissertação) e a agência de fomento.
-3. Escrever o texto em `wart1.tex`.
-4. Compilar com pdfLaTeX + BibTeX (Overleaf ou `latexmk -pdf tese.tex`).
+1. Escolher o formato em `main.tex`.
+2. Preencher em `main.tex`: autor, título, orientador, coorientador, preâmbulo, título em inglês, palavras-chave, resumo e abstract.
+3. Conferir em `config/versocapa.tex` os nomes dos dirigentes (reitor, diretor, chefe de departamento e coordenador do programa) e em `config/fichacatalografica.tex` o tipo de trabalho (Tese ou Dissertação) e a agência de fomento.
+4. Escrever o texto em `tese1.tex` (e, no formato de artigos, nos demais arquivos).
+5. Compilar `main.tex` com pdfLaTeX + BibTeX (Overleaf ou `latexmk -pdf main.tex`).
 
 ## Ajustes e recursos incluídos
 
@@ -37,7 +64,8 @@ Para mais de um artigo/item, criar `wart2.tex`, `figuras/art2/` e `tabelas/art2/
 - Ambiente `hipotese` numerado (H1, H2, ...) com referência cruzada.
 - Opção `blind` para versão sem identificação do autor e do orientador.
 - Suporte ao caractere "nᵒ" (U+1D52), presente em títulos de normas exportados do Zotero.
-- Exemplos de tabela com nota e fonte, figura, figura com painéis, equação e hipótese.
+- Seleção entre formato tradicional e formato de artigos, com referências por artigo.
+- Exemplos de citações (indireta, com autor no texto, com página, apud e direta longa), nota de rodapé, lista, tabela com nota e fonte, quadro, figura, figura com painéis, equação e hipóteses.
 
 ## Licença
 
