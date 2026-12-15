@@ -336,6 +336,15 @@
 \ExecuteOptions{default}
 
 % -------------------------------------
+%   FORMATO: TRADICIONAL OU ARTIGOS
+% -------------------------------------
+% Opção "artigos": introdução geral, artigos (tese1.tex, tese2.tex, ...) com
+% título, resumo e referências próprios, e conclusão geral.
+% Sem a opção: formato tradicional (um único trabalho, tese1.tex).
+\newif\ifformatoartigos
+\DeclareOption{artigos}{\formatoartigostrue}
+
+% -------------------------------------
 %   CURSOS PREDEFINIDOS
 % -------------------------------------
 
@@ -420,4 +429,143 @@
   \PassOptionsToClass{\CurrentOption}{abntex2}
 }
 \ProcessOptions\relax
+
+% ============================================================================%
+%         AJUSTES DO MODELO 2026                                              %
+% ============================================================================%
+\RequirePackage{xcolor}
+\RequirePackage{lipsum} % Texto de preenchimento (tese2.tex)
+% "nᵒ" (U+1D52) nos títulos das normas exportados do Zotero
+\DeclareUnicodeCharacter{1D52}{\textsuperscript{o}}
+% ----------------------------------------------------------------------------%
+%         INFORMAÇÕES DO PDF                                                  %
+% ----------------------------------------------------------------------------%
+\AtBeginDocument{\hypersetup{
+  pdftitle       = {\imprimirtitulo},
+  pdfsubject     = {\imprimirpreambulo},
+  pdfproducer    = {\LaTeX},
+  pdfcreator     = {pdflatex},
+  colorlinks     = true,
+  linkcolor      = black,            % Cor de links internos
+  citecolor      = black,            % Cor dos links para a bibliografia
+  filecolor      = black,            % Cor dos links
+  urlcolor       = blue,
+  bookmarksdepth = 4}}
+
+% ----------------------------------------------------------------------------%
+%         BIBLIOGRAFIA/CITAÇÕES                                               %
+% ----------------------------------------------------------------------------
+% ABNT
+\RequirePackage[bibjustif, abnt-full-initials=yes, abnt-repeated-title-omit=yes, alf]{abntex2cite}
+% Usa a forma autor-data com maiúsculas/minúsculas no \cite: (Autor, ano),
+% em vez da forma implícita padrão do abntex2cite: (AUTOR, ano).
+\AtBeginDocument{%
+  \DeclareRobustCommand{\cite}[2][]{%
+    \leavevmode
+    \let\@citeprevious\@empty%
+    \@cite{%
+      \@for\@citekey:=#2\do{%
+        \edef\@citekey{\expandafter\@firstofone\@citekey\@empty}%
+        \expandafter\let\expandafter\@citename\csname b@\@citekey++EXPL\endcsname%
+        \expandafter\let\expandafter\@citeyear\csname b@\@citekey++YEAR\endcsname%
+        \ifx\@citeprevious\@empty\else
+          \ifx\@citename\@citeprevious
+            \ABCIcitecommadefault
+          \else
+            \ABCIcitecolondefault
+          \fi
+        \fi
+        \if@filesw\immediate\write\@auxout{\string\citation{\@citekey}}\fi%
+        \@ifundefined{b@\@citekey++EXPL}{%
+          {\bfseries??}%
+          \G@refundefinedtrue
+          \@latex@warning{Citation `\@citekey' on page \thepage\space undefined}%
+        }{%
+          \ifx\@citename\@citeprevious
+            {\yearstyle\@citeyear\@}\@%
+          \else
+            {\authorstyle\@citename\@{}}, {\yearstyle\@citeyear\@}%
+          \fi
+          \let\@citeprevious\@citename%
+        }%
+        \ifthenelse{\boolean{ABNTbackref}}{\Hy@backout{#2}}{}%
+      }%
+    }{#1}%
+  }%
+  % \apud e \apudonline com maiúsculas/minúsculas: (Autor, ano apud Autor, ano)
+  \renewcommand{\apud}[3][]{(\citeauthoronline{#2}, \citeyear{#2} \apudname\ %
+    \citeauthoronline{#3}, \citeyear{#3}%
+    \ifthenelse{\equal{#1}{\empty}}{}{, #1})}%
+  \renewcommand{\apudonline}[3][]{\citeauthoronline{#2} (\citeyear{#2} \apudname\ %
+    \citeauthoronline{#3}, \citeyear{#3}%
+    \ifthenelse{\equal{#1}{\empty}}{}{, #1})}%
+}
+% Qualquer coisa adicionar: abnt-emphasize=it
+% ----------------------------------------------------------------------------%
+%         COMANDOS PARA OS DOIS FORMATOS                                      %
+% ----------------------------------------------------------------------------%
+% Nos arquivos tese1.tex e tese2.tex, usar \capitulo, \secao e \subsecao no
+% lugar de \chapter, \section e \subsection: no formato tradicional viram
+% capítulos; no de artigos, seções dentro do capítulo de cada artigo.
+\ifformatoartigos
+  \newcommand{\capitulo}{\section}
+  \newcommand{\secao}{\subsection}
+  \newcommand{\subsecao}{\subsubsection}
+\else
+  \newcommand{\capitulo}{\chapter}
+  \newcommand{\secao}{\section}
+  \newcommand{\subsecao}{\subsection}
+\fi
+% Título e resumo de cada artigo (só aparecem no formato de artigos).
+% Uso: \artigo{Título}{Resumo}{Palavras-chave}
+\newcommand{\artigo}[3]{%
+  \ifformatoartigos
+    \chapter{#1}%
+    \setcounter{hipotese}{0}%
+    \section*{Resumo}%
+    {\SingleSpacing #2\par\vspace{\onelineskip}\noindent\textbf{Palavras-chave}: #3\par}%
+  \fi}
+% Referências de cada parte incluída com \include (formato de artigos).
+% Cada parte gera seu próprio .aux; \referencias grava um arquivo <nome>-ref.aux
+% com as citações das partes indicadas, que o BibTeX processa separadamente
+% (o latexmk faz isso automaticamente).
+% Uso: \referencias{tese1}                  -> seção Referências do artigo
+%      \referencias[capitulo]{a,b}           -> capítulo Referências com as
+%                                               citações das partes a e b
+\newwrite\@refaux
+\def\@primeiraparte#1,#2\@nil{#1}
+% Obra citada em mais de uma parte: define a citação uma vez só
+\ifformatoartigos
+  \let\@newl@belorig\@newl@bel
+  \def\@newl@bel#1#2#3{%
+    \def\@tipo{#1}\def\@tipob{b}%
+    \ifx\@tipo\@tipob\@ifundefined{b@#2}{\@newl@belorig{#1}{#2}{#3}}{}%
+    \else\@newl@belorig{#1}{#2}{#3}\fi}
+\fi
+\newcommand{\referencias}[2][secao]{%
+  \ifformatoartigos
+  \edef\@refnome{\@primeiraparte#2,\@nil-ref}%
+  \if@filesw
+    \immediate\openout\@refaux=\@refnome.aux
+    \immediate\write\@refaux{\relax}%
+    \immediate\write\@refaux{\string\bibstyle{abntex2-alf}}%
+    % Mesmas opções ABNT do abntex2cite (ex.: abnt-full-initials=yes)
+    \@for\@opcao:=\citeoptionlist\do{%
+      \immediate\write\@refaux{\string\citation{\@opcao}}}%
+    \immediate\write\@refaux{\string\bibdata{abntex2-options,references}}%
+    \@for\@parte:=#2\do{%
+      \immediate\write\@refaux{\string\@input{\@parte.aux}}}%
+    \immediate\closeout\@refaux
+  \fi
+  \begingroup
+  \ifthenelse{\equal{#1}{capitulo}}{}{%
+    \renewcommand{\bibsection}{%
+      \section*{\bibname}%
+      \phantomsection
+      \addcontentsline{toc}{section}{\bibname}}}%
+  \SingleSpacing
+  \@input@{\@refnome.bbl}%
+  \endgroup
+  \fi}
+
 \endinput

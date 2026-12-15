@@ -6,11 +6,11 @@ Versão atualizada em 2026 a partir do modelo de [Matheus Albino](https://pt.ove
 
 ## Formatos
 
-A FEA-RP aceita dois formatos, escolhidos no início de `main.tex`:
+A FEA-RP aceita dois formatos, escolhidos pela opção da classe na primeira linha de `main.tex`:
 
 ```latex
-% \formatoartigosfalse % Formato tradicional
-\formatoartigostrue  % Formato de artigos
+\documentclass[ppgcc, artigos]{config/fearp} % Formato de artigos
+\documentclass[ppgcc]{config/fearp}          % Formato tradicional
 ```
 
 | | Tradicional | Artigos |
@@ -31,14 +31,15 @@ Rótulos (`\label`) levam o prefixo da parte (`t1:`, `t2:`) para não se repetir
 
 ```
 .
-├── main.tex                 # Formato, dados do trabalho, pré-textuais, resumo geral, sumário e apêndices
+├── main.tex                 # Formato, dados do trabalho, pré-textuais, resumo e abstract gerais, partes do texto e apêndices
 ├── introducao_geral.tex     # Introdução geral (formato de artigos)
 ├── tese1.tex                # Trabalho (tradicional) ou primeiro artigo, com exemplos de citação, tabela, quadro, figura, equação e hipótese
 ├── tese2.tex                # Segundo artigo (texto de preenchimento)
 ├── conclusao_geral.tex      # Conclusão geral (formato de artigos)
 ├── references.bib           # Referências (BibTeX)
 ├── config/
-│   ├── fearp.cls            # Classe do documento (baseada no abnTeX2)
+│   ├── fearp.cls            # Classe (abnTeX2): pacotes, citações, dados do PDF e comandos dos dois formatos
+│   ├── listas.tex           # Listas de ilustrações, tabelas, quadros e siglas e sumário
 │   ├── versocapa.tex        # Verso da capa (dirigentes da USP e da FEA-RP)
 │   ├── fichacatalografica.tex
 │   └── folhaaprovacao.tex   # Não é mais exigida (2026); mantida comentada em main.tex
@@ -50,7 +51,7 @@ Para um terceiro artigo, criar `tese3.tex`, `figuras/tese3/` e `tabelas/tese3/` 
 
 ## Como usar
 
-1. Escolher o formato em `main.tex`.
+1. Escolher o formato na primeira linha de `main.tex`.
 2. Preencher em `main.tex`: autor, título, orientador, coorientador, preâmbulo, título em inglês, palavras-chave, resumo e abstract.
 3. Conferir em `config/versocapa.tex` os nomes dos dirigentes (reitor, diretor, chefe de departamento e coordenador do programa) e em `config/fichacatalografica.tex` o tipo de trabalho (Tese ou Dissertação) e a agência de fomento.
 4. Escrever o texto em `tese1.tex` (e, no formato de artigos, nos demais arquivos).

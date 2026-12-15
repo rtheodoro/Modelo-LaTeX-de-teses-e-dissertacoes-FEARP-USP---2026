@@ -1,0 +1,31 @@
+% Listas de ilustrações, tabelas, quadros e siglas, sumário e início do texto
+
+% Lista de ilustrações 
+\newpage
+\pdfbookmark[0]{\listfigurename}{lof}
+\listoffigures*
+\cleardoublepage
+
+% Lista de tabelas 
+\pdfbookmark[0]{\listtablename}{lot}
+\listoftables*
+\cleardoublepage
+
+% Lista de quadros (opcional)
+\pdfbookmark[0]{\listquadroname}{loq}
+\listofquadros*
+\cleardoublepage
+
+% Lista de abreviaturas e siglas (opcional)
+% \begin{siglas}
+%   \item
+% \end{siglas}
+
+% Sumário 
+\phantom{x}
+\pdfbookmark[0]{\contentsname}{toc}
+\tableofcontents*
+\cleardoublepage
+
+\mainmatter
+\pagestyle{meuestilo}
