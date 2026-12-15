@@ -292,7 +292,7 @@
                 {\MakeUppercase{\imprimiruniversidade} \\ \MakeUppercase{\imprimirfaculdade} \\ 
                 \MakeUppercase{\imprimirdepartamento}\\ \MakeUppercase{\imprimirprograma}} \\[3.5cm]
                 {\MakeUppercase{\imprimirautor}} \\[3.0cm]
-                {\imprimirtitulo} \\[3.0cm]
+                {\textbf{\imprimirtitulo}} \\[3.0cm]
                 \vspace{50pt}
                 \hspace{.45\textwidth} 
             \begin{minipage}{.52\textwidth}
@@ -323,7 +323,7 @@
 \renewcommand{\folhaderostocontent}{
         \begin{center}
                 {\MakeUppercase{\imprimirautor}} \\[7.5cm]
-                {\imprimirtitulo} \\ [4cm]
+                {\textbf{\imprimirtitulo}} \\ [4cm]
                 \hspace{.45\textwidth} 
             \begin{minipage}{.52\textwidth}
                 \fontefolharosto
@@ -445,7 +445,7 @@
         \begin{center}
                 {\normalsize \MakeUppercase{\imprimiruniversidade} \\ \MakeUppercase{\imprimirfaculdade} \\ \MakeUppercase{\imprimirdepartamento}\\ \MakeUppercase{\imprimirprograma}} \\ [3.5cm]
                 {\normalsize \makebox[\widthof{XXXXXXXXXX}][c]{}} \\[3.0cm]
-                {\imprimirtitulo} \\[3.0cm]
+                {\textbf{\imprimirtitulo}} \\[3.0cm]
                 \vspace{50pt}
                 \hspace{.45\textwidth} 
             \begin{minipage}{.52\textwidth}
@@ -468,7 +468,7 @@
 \renewcommand{\folhaderostocontent}{
         \begin{center}
                 {\normalsize \makebox[\widthof{XXXXXXXXXX}][c]{}} \\[7.5cm]
-                {\imprimirtitulo} \\ [4cm]
+                {\textbf{\imprimirtitulo}} \\ [4cm]
                 \hspace{.45\textwidth} 
             \begin{minipage}{.52\textwidth}
                 \fontefolharosto
