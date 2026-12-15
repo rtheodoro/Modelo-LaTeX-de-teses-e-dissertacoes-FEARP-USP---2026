@@ -1,0 +1,251 @@
+% ------------------------------------------------------------------------
+% ------------------------------------------------------------------------
+% Modelo de Trabalho Acadêmico da FEA-RP (tese de doutorado, dissertação de
+% mestrado e trabalhos monográficos em geral) em conformidade com 
+% ABNT NBR 14724:2011 e Diretrizes para Confecção de Teses e Dissertações da USP
+% ------------------------------------------------------------------------
+% ---------------------------------------------------------
+%\documentclass[blind, ppgcc]{config/fearp} %imprime versões da capa e da folha de rosto sem as informações do nomedo autor e orientador.
+\documentclass[ppgcc]{config/fearp} % Opção do programa: ppgcc (ver config/fearp.cls)
+\autor          {Nome Completo do Autor}
+\titulo         {Título do trabalho: subtítulo}
+\data           {2026} 
+\local          {Ribeirão Preto}
+\orientador[Orientador]{Prof. Dr.}{Nome do Orientador}
+\coorientador[Coorientador]{Prof. Dr.}{Nome do Coorientador} % Se não houver, remover aqui e em config/fichacatalografica.tex
+\preambulo{Tese apresentada ao Programa de Pós-Graduação em Controladoria e Contabilidade da Faculdade de Economia, Administração e Contabilidade de Ribeirão Preto da Universidade de São Paulo, para obtenção do título de Doutor em Ciências. Área de Concentração: Controladoria e Contabilidade. Versão original.}
+\engtitle{Title of the work: subtitle} % Título em inglês do trabalho
+% Palavras-chave para a ficha catalográfica
+\palavraschave{Palavra-chave 1}{Palavra-chave 2}{Palavra-chave 3}{Palavra-chave 4}
+\keywords{Keyword 1}{Keyword 2}{Keyword 3}{Keyword 4}
+\usepackage{xcolor}
+\usepackage{hyperref}
+% "nᵒ" (U+1D52) nos títulos das normas exportados do Zotero
+\DeclareUnicodeCharacter{1D52}{\textsuperscript{o}}
+% ----------------------------------------------------------------------------%
+%         INFORMAÇÕES DO PDF                                                  %
+% ----------------------------------------------------------------------------%
+\hypersetup{
+  pdftitle       = {\imprimirtitulo},
+  pdfsubject     = {\imprimirpreambulo},
+  pdfproducer    = {\LaTeX},
+  pdfcreator     = {pdflatex},
+  colorlinks     = true,
+  linkcolor      = black,            % Cor de links internos
+  citecolor      = black,            % Cor dos links para a bibliografia
+  filecolor      = black,            % Cor dos links
+  urlcolor       = blue,
+  bookmarksdepth = 4}
+
+% ----------------------------------------------------------------------------%
+%         BIBLIOGRAFIA/CITAÇÕES                                               %
+% ----------------------------------------------------------------------------
+% ABNT
+\usepackage[bibjustif, abnt-full-initials=yes, abnt-repeated-title-omit=yes, alf]{abntex2cite}
+% Usa a forma autor-data com maiúsculas/minúsculas no \cite: (Autor, ano),
+% em vez da forma implícita padrão do abntex2cite: (AUTOR, ano).
+\makeatletter
+\AtBeginDocument{%
+  \DeclareRobustCommand{\cite}[2][]{%
+    \leavevmode
+    \let\@citeprevious\@empty%
+    \@cite{%
+      \@for\@citekey:=#2\do{%
+        \edef\@citekey{\expandafter\@firstofone\@citekey\@empty}%
+        \expandafter\let\expandafter\@citename\csname b@\@citekey++EXPL\endcsname%
+        \expandafter\let\expandafter\@citeyear\csname b@\@citekey++YEAR\endcsname%
+        \ifx\@citeprevious\@empty\else
+          \ifx\@citename\@citeprevious
+            \ABCIcitecommadefault
+          \else
+            \ABCIcitecolondefault
+          \fi
+        \fi
+        \if@filesw\immediate\write\@auxout{\string\citation{\@citekey}}\fi%
+        \@ifundefined{b@\@citekey++EXPL}{%
+          {\bfseries??}%
+          \G@refundefinedtrue
+          \@latex@warning{Citation `\@citekey' on page \thepage\space undefined}%
+        }{%
+          \ifx\@citename\@citeprevious
+            {\yearstyle\@citeyear\@}\@%
+          \else
+            {\authorstyle\@citename\@{}}, {\yearstyle\@citeyear\@}%
+          \fi
+          \let\@citeprevious\@citename%
+        }%
+        \ifthenelse{\boolean{ABNTbackref}}{\Hy@backout{#2}}{}%
+      }%
+    }{#1}%
+  }%
+  % \apud e \apudonline com maiúsculas/minúsculas: (Autor, ano apud Autor, ano)
+  \renewcommand{\apud}[3][]{(\citeauthoronline{#2}, \citeyear{#2} \apudname\ %
+    \citeauthoronline{#3}, \citeyear{#3}%
+    \ifthenelse{\equal{#1}{\empty}}{}{, #1})}%
+  \renewcommand{\apudonline}[3][]{\citeauthoronline{#2} (\citeyear{#2} \apudname\ %
+    \citeauthoronline{#3}, \citeyear{#3}%
+    \ifthenelse{\equal{#1}{\empty}}{}{, #1})}%
+}
+\makeatother
+% Qualquer coisa adicionar: abnt-emphasize=it
+%------------------------------------
+% Estilo APA
+%\usepackage[natbibapa]{apacite} 
+%\renewcommand{\BBAB}{e} % Troca "and" por "e" em apacite
+%-----------------------------------
+% Estilo Harvard
+% \usepackage{harvard} % para definições de bibliografia harvard (Usa com "and")
+% \citationstyle{dcu} 
+% \renewcommand{\harvardand}{\&} % troca "e" por "\&"
+%------------------------------------
+% Estilo de Vancouver
+%\bibliographystyle{vancouver}
+%\setcitestyle{numbers}
+% ----------------------------------------------------------------------------%
+%         ELEMENTOS PRÉ-TEXTUAIS                                              %
+% ----------------------------------------------------------------------------%
+\begin{document}
+
+\imprimircapa
+\input{config/versocapa} % Verso da capa
+\imprimirfolhaderosto
+
+\input{config/fichacatalografica}  % Ficha Catalográfica
+% \input{config/folhaaprovacao} % Folha de Aprovação - não é mais exigida (2026)
+
+% \begin{dedicatoria}
+% \begin{flushright}
+% \vspace*{\fill}
+% \begin{minipage}{.52\textwidth}
+% A dedicatória é um elemento pré-textual opcional.
+% \end{minipage}
+% \end{flushright}
+% \end{dedicatoria}
+
+% \begin{agradecimentos}
+% Os agradecimentos são um elemento pré-textual opcional.
+% \end{agradecimentos}
+
+% \begin{epigrafe}
+% \begin{flushright}
+% \vspace*{\fill}
+% \begin{minipage}{.52\textwidth}
+%     \textit{``Texto da epígrafe.''}
+%
+%     \vspace{0.5cm}
+%     Autor (ano)
+% \end{minipage}
+% \end{flushright}
+% \end{epigrafe}
+
+% Resumo
+\begin{resumo}
+\SingleSpacing
+\tipotrabalho{Tese}
+\vspace{\onelineskip}
+
+% Até 500 palavras
+
+Texto do resumo em português, em parágrafo único, com até 500 palavras: contexto, objetivo, método, principais resultados e conclusão.
+
+\vspace{\onelineskip}
+
+\textbf{Palavras-chave}: \imprimirchaves
+
+\jel{XXX,}{ XXX,}{ XXX} % Classificação JEL (opcional) 
+\end{resumo}
+
+% Abstract
+\begin{resumo}[Abstract]
+\SingleSpacing
+\engtype{Thesis} % Tipo de trabalho em inglês
+\vspace{\onelineskip}
+
+Abstract text in English, in a single paragraph, corresponding to the Portuguese abstract.
+
+\vspace*{\onelineskip}
+\noindent
+\textbf{Keywords}: \printkeywords \\
+\jel{XXX,}{ XXX,}{ XXX} 
+\end{resumo}
+
+% Lista de ilustrações 
+\newpage
+\pdfbookmark[0]{\listfigurename}{lof}
+\listoffigures*
+\cleardoublepage
+
+% Lista de tabelas 
+\pdfbookmark[0]{\listtablename}{lot}
+\listoftables*
+\cleardoublepage
+
+% Lista de quadros (opcional)
+% \pdfbookmark[0]{\listtablename}{loq}
+% \listofquadros*
+% \cleardoublepage
+
+% Lista de abreviaturas e siglas (opcional)
+% \begin{siglas}
+%   \item
+% \end{siglas}
+
+% Sumário 
+\phantom{x}
+\pdfbookmark[0]{\contentsname}{toc}
+\tableofcontents*
+\cleardoublepage
+
+\mainmatter 
+\pagestyle{meuestilo}
+
+% ----------------------------------------------------------------------------%
+%         ELEMENTOS TEXTUAIS                                              %
+% ----------------------------------------------------------------------------%
+
+% \section*{EXEMPLO} % Para não aparecer no sumário
+% \addcontentsline{toc}{chapter}{EXEMPLO} % Para capítulos sem numeração que aparecem no sumário
+
+% Estrutura por artigo/item: cada artigo (ou capítulo de resultados) tem
+% seu próprio arquivo wartN.tex e suas pastas figuras/artN e tabelas/artN.
+% Para tese no formato de artigos, descomentar a introdução e a conclusão gerais.
+
+% \chapter{Introdução Geral}
+
+\input{wart1.tex}
+
+% \input{wart2.tex}
+
+% \chapter{Conclusão Geral}
+% Relação entre os resultados dos artigos.
+
+% ----------------------------------------------------------------------------%
+%         ELEMENTOS PÓS-TEXTUAIS                                              %
+% ----------------------------------------------------------------------------%
+% Ver BIBLIOGRAFIA/CITAÇÕES no início deste arquivo
+
+\bibliographystyle{abntex2-alf} %abnt 
+% \bibliographystyle{abntex2-apacite} % APA
+% \bibliographystyle{vancouver} % Vancouver
+% \bibliographystyle{dcu} % Harvard
+\bibliography{references.bib}
+
+
+
+% Apêndices (elaborados pelo autor)
+\begin{apendicesenv}
+\chapter{Resultados complementares}
+\label{apd:complementares}
+
+Tabelas e figuras complementares, incluídas da mesma forma que no texto, por exemplo:
+% \input{tabelas/art1/tab_exemplo}
+
+\end{apendicesenv}
+
+% Anexos (elaborados por terceiros)
+% \begin{anexosenv}
+% \chapter{Título do anexo}
+% \end{anexosenv}
+
+\end{document}
+
