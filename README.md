@@ -79,6 +79,24 @@ Para um terceiro artigo, criar `tese3.tex`, `figuras/tese3/` e `tabelas/tese3/` 
 4. Escrever o texto em `tese1.tex` (e, no formato de artigos, nos demais arquivos).
 5. Compilar `main.tex` com pdfLaTeX + BibTeX (Overleaf ou `latexmk -pdf main.tex`).
 
+## Regras do departamento e Diretrizes da USP
+
+O modelo segue as [Diretrizes para apresentação de dissertações e teses da USP: parte I (ABNT)](https://livrosabertos.abcd.usp.br/portaldelivrosUSP/de/catalog/view/1353/1233/7374) (5. ed., versão de julho de 2026), exceto nos pontos em que o departamento tem regras próprias. Os pontos abaixo são intencionais e não devem ser "corrigidos" para as Diretrizes:
+
+| Ponto | Diretrizes da USP | Modelo (regra do departamento) |
+|---|---|---|
+| Folha de aprovação | Obrigatória | Não incluída (`config/folhaaprovacao.tex` comentado em `main.tex`) |
+| Orientadores na capa | Não constam entre os elementos da capa | Constam na capa |
+| Fonte da natureza do trabalho e dos orientadores (capa e folha de rosto) | Tamanho 12; tamanho menor só para citações longas, notas, paginação, ficha, legendas e fontes | 10 pt, para que nomes longos caibam em uma linha (`\fontefolharosto` em `config/fearp.cls`) |
+| Título na capa e na folha de rosto | Em negrito | Sem negrito |
+| Agradecimento à CAPES | Nos agradecimentos | No verso da folha de rosto (`config/fichacatalografica.tex`) |
+| Palavras-chave no resumo | Separadas e terminadas por ponto | Numeradas, como na ficha catalográfica |
+| Formato de artigos | Não tratado | Regra do programa (ver [Formatos](#formatos)) |
+
+As Diretrizes não definem o tipo de letra, apenas os tamanhos (12 para o texto; 10 ou 11 para os elementos menores). O modelo usa Times.
+
+A ficha catalográfica gerada pelo modelo é provisória: a versão final é elaborada pela biblioteca da unidade.
+
 ## Ajustes e recursos incluídos
 
 - Citações autor-data em maiúsculas/minúsculas, `(Autor, ano)`, no lugar de `(AUTOR, ano)`, também em `\apud` e `\apudonline`.
