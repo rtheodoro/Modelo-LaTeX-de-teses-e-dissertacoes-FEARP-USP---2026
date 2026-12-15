@@ -314,12 +314,17 @@
         }
 % Formato da Folha de Rosto - option default
 \newpage
+% Fonte do bloco da folha de rosto (natureza do trabalho e orientadores).
+% \footnotesize (10 pt) permite que nomes longos de orientadores caibam em uma linha;
+% para voltar ao tamanho do texto, usar \normalsize.
+\newcommand{\fontefolharosto}{\footnotesize}
 \renewcommand{\folhaderostocontent}{
         \begin{center}
                 {\MakeUppercase{\imprimirautor}} \\[7.5cm]
                 {\imprimirtitulo} \\ [4cm]
                 \hspace{.45\textwidth} 
             \begin{minipage}{.52\textwidth}
+                \fontefolharosto
                 \par
                 \imprimirpreambulo\setlength{\parskip}{16pt}
                 \par
@@ -464,6 +469,7 @@
                 {\imprimirtitulo} \\ [4cm]
                 \hspace{.45\textwidth} 
             \begin{minipage}{.52\textwidth}
+                \fontefolharosto
                 \par
                 \imprimirpreambulo\setlength{\parskip}{16pt}
                 \par

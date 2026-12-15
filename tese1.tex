@@ -36,12 +36,28 @@ Texto da citação direta longa, transcrito do original. Texto da citação dire
 
 \secao*{Notas de rodapé e listas}
 
-Texto com nota de rodapé\footnote{Texto da nota de rodapé.}. Exemplo de lista:
+Texto com nota de rodapé\footnote{Texto da nota de rodapé.}.
+
+Lista com alíneas, a), b), c) (ABNT NBR 6024), para itens que completam a frase anterior:
 
 \begin{alineas}
   \item primeiro item;
   \item segundo item.
 \end{alineas}
+
+Lista com marcadores (\texttt{itemize}), para itens sem ordem:
+
+\begin{itemize}
+  \item primeiro item;
+  \item segundo item.
+\end{itemize}
+
+Lista numerada (\texttt{enumerate}), para etapas ou itens em ordem:
+
+\begin{enumerate}
+  \item primeira etapa;
+  \item segunda etapa.
+\end{enumerate}
 
 % ----------------------------------------------------------------------------%
 \capitulo{Referencial Teórico}
@@ -127,17 +143,19 @@ Equação destacada sem numeração, quando não for citada no texto:
 
 \subsecao*{Tabela}
 
-`` Forma não discursiva de apresentar informações das quais o dado numérico se destaca como informação central. Na sua forma identificam-se espaços e elementos''.
+``Forma não discursiva de apresentar informações das quais o dado numérico se destaca como informação central. Na sua forma identificam-se espaços e elementos''.
 
-A construção de tabelas deve levarem consideração os critérios estabelecidos pelo IBGE(Instituto Brasileiro de Geografia e Estatística, 1993):
+A construção de tabelas deve levar em consideração os critérios estabelecidos pelo IBGE (Instituto Brasileiro de Geografia e Estatística, 1993):
 
-a)toda tabela deve ter significado próprio, dispensando consultas ao texto e estar o mais próximo possível do trecho a que se refere;
-b)o título deve ser precedido pela palavra Tabela (apenas com a inicial T maiúscula), seu número de ordem de ocorrência no texto, em algarismos arábicos e um hífen;
-c)as  tabelas  podem  ser  numeradas  consecutivamente  por  capítulo  ou  no  documento como um todo. Quando a numeração for feita por capítulo, o número de ordem deve serprecedido do número do capítulo e um ponto.
-d) tabela deve ser colocada preferencialmente em posição vertical, facilitando a leitura dos dados. Caso não haja espaço suficiente, deve ser colocada em posição horizontal com o título voltado para a margem esquerda da folha;
-e)quando houver necessidade, a tabela pode continuar na folha seguinte. Nesse caso, o final  da  primeira  folha  não  será  delimitado  por  traço  horizontal  na  parte  inferior  e  o cabeçalho  será  repetido  na  folha  seguinte.  As  folhas  terão  as  seguintes  indicações: “continua”, na primeira folha; “continuação”, nas demais folhas, e “conclusão”, na última folha;
-f)as  colunas  não  devem  ser  delimitadas  por  traços  verticais  e  os  traços  horizontais superiores e inferiores ao cabeçalho devem ser mais fortes;
-g)as fontes consultadas para a construção da tabela e outras notas devem ser colocadas após o traço inferiorda tabela.
+\begin{alineas}
+  \item toda tabela deve ter significado próprio, dispensando consultas ao texto, e estar o mais próximo possível do trecho a que se refere;
+  \item o título deve ser precedido pela palavra Tabela (apenas com a inicial T maiúscula), seu número de ordem de ocorrência no texto, em algarismos arábicos, e um hífen;
+  \item as tabelas podem ser numeradas consecutivamente por capítulo ou no documento como um todo. Quando a numeração for feita por capítulo, o número de ordem deve ser precedido do número do capítulo e um ponto;
+  \item a tabela deve ser colocada preferencialmente em posição vertical, facilitando a leitura dos dados. Caso não haja espaço suficiente, deve ser colocada em posição horizontal, com o título voltado para a margem esquerda da folha;
+  \item quando houver necessidade, a tabela pode continuar na folha seguinte. Nesse caso, o final da primeira folha não será delimitado por traço horizontal na parte inferior e o cabeçalho será repetido na folha seguinte. As folhas terão as seguintes indicações: ``continua'', na primeira folha; ``continuação'', nas demais folhas; e ``conclusão'', na última folha;
+  \item as colunas não devem ser delimitadas por traços verticais, e os traços horizontais superiores e inferiores ao cabeçalho devem ser mais fortes;
+  \item as fontes consultadas para a construção da tabela e outras notas devem ser colocadas após o traço inferior da tabela.
+\end{alineas}
 
 As tabelas geradas pelos scripts ficam em \texttt{tabelas/tese1/} e são incluídas com \verb|\input|, como a Tabela~\ref{t1:tab-exemplo}.
 
