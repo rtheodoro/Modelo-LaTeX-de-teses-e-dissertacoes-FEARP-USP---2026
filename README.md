@@ -17,6 +17,7 @@ A FEA-RP aceita dois formatos, escolhidos pela opção da classe na primeira lin
 |---|---|---|
 | Resumo, abstract e sumário | Gerais (`main.tex`) | Gerais, contemplando todos os artigos (`main.tex`) |
 | Introdução geral | — | `introducao_geral.tex`, com referências próprias |
+| Listas de ilustrações, tabelas e quadros | Únicas | Separadas por artigo, com numeração própria |
 | Corpo | `tese1.tex` (capítulos) | `tese1.tex`, `tese2.tex`, ...: cada artigo é um capítulo com título, resumo, introdução, referencial, hipóteses, metodologia, resultados, conclusão e referências |
 | Conclusão geral | — | `conclusao_geral.tex` |
 | Referências finais | Todas as citações | Introdução geral + conclusão geral |
@@ -25,7 +26,9 @@ Em `tese1.tex` e `tese2.tex`, usar `\capitulo`, `\secao` e `\subsecao` no lugar 
 
 No formato de artigos, cada parte é incluída com `\include` e gera um arquivo `<parte>-ref.aux`, que o BibTeX processa separadamente. O latexmk (usado pelo Overleaf) faz isso automaticamente; compilando à mão, rodar `bibtex` em cada `*-ref.aux`.
 
-Rótulos (`\label`) levam o prefixo da parte (`t1:`, `t2:`) para não se repetirem entre artigos. A numeração das hipóteses recomeça em cada artigo.
+No formato de artigos, cada artigo recomeça a numeração de figuras, tabelas, quadros e hipóteses (Figura 1, Tabela 1, H1 em cada artigo), e as listas de ilustrações, tabelas e quadros são separadas por artigo, sob o título curto dado em `\artigo[Título curto]{Título}{Resumo}{Palavras-chave}`. Um artigo sem tabelas não aparece na lista de tabelas. Figuras e tabelas dos apêndices formam um grupo próprio. A lista de siglas é escrita à mão em `config/listas.tex`, com um exemplo separado por artigo.
+
+Rótulos (`\label`) levam o prefixo da parte (`t1:`, `t2:`) para não se repetirem entre artigos.
 
 ## Estrutura
 

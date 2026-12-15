@@ -440,9 +440,7 @@
 % ----------------------------------------------------------------------------%
 %         INFORMAÇÕES DO PDF                                                  %
 % ----------------------------------------------------------------------------%
-\AtBeginDocument{\hypersetup{
-  pdftitle       = {\imprimirtitulo},
-  pdfsubject     = {\imprimirpreambulo},
+\hypersetup{
   pdfproducer    = {\LaTeX},
   pdfcreator     = {pdflatex},
   colorlinks     = true,
@@ -450,7 +448,11 @@
   citecolor      = black,            % Cor dos links para a bibliografia
   filecolor      = black,            % Cor dos links
   urlcolor       = blue,
-  bookmarksdepth = 4}}
+  bookmarksdepth = 4}
+% Título e assunto do PDF: definidos em main.tex, por isso no início do documento
+\AtBeginDocument{\hypersetup{
+  pdftitle       = {\imprimirtitulo},
+  pdfsubject     = {\imprimirpreambulo}}}
 
 % ----------------------------------------------------------------------------%
 %         BIBLIOGRAFIA/CITAÇÕES                                               %
@@ -517,14 +519,48 @@
   \newcommand{\subsecao}{\subsection}
 \fi
 % Título e resumo de cada artigo (só aparecem no formato de artigos).
-% Uso: \artigo{Título}{Resumo}{Palavras-chave}
-\newcommand{\artigo}[3]{%
+% Uso: \artigo[Título curto para as listas]{Título}{Resumo}{Palavras-chave}
+% Cada artigo recomeça a numeração de figuras, tabelas, quadros e hipóteses,
+% e as listas de ilustrações, tabelas e quadros ficam separadas por artigo.
+\newcommand{\artigo}[4][]{%
   \ifformatoartigos
-    \chapter{#1}%
+    \chapter{#2}%
     \setcounter{hipotese}{0}%
+    \ifthenelse{\equal{#1}{}}{\@marcarlistas{#2}}{\@marcarlistas{#1}}%
     \section*{Resumo}%
-    {\SingleSpacing #2\par\vspace{\onelineskip}\noindent\textbf{Palavras-chave}: #3\par}%
+    {\SingleSpacing #3\par\vspace{\onelineskip}\noindent\textbf{Palavras-chave}: #4\par}%
   \fi}
+% Separação das listas por artigo: zera os contadores e guarda o título,
+% que só é escrito na lista quando aparece a primeira figura, tabela ou
+% quadro do artigo (artigo sem tabelas não aparece na lista de tabelas).
+\newcommand{\@marcarlistas}[1]{%
+  \setcounter{figure}{0}\setcounter{table}{0}\setcounter{quadro}{0}%
+  \gdef\@tituloparalistas{#1}%
+  \global\let\@pendente@lof\@empty
+  \global\let\@pendente@lot\@empty
+  \global\let\@pendente@loq\@empty}
+\newcommand{\@titulonalista}[1]{%
+  \par\addvspace{\onelineskip}\noindent\textbf{#1}\par\nopagebreak\vspace{0.3\onelineskip}}
+\ifformatoartigos
+  \let\@pendente@lof\relax \let\@pendente@lot\relax \let\@pendente@loq\relax
+  \let\@addcontentslineorig\addcontentsline
+  \def\addcontentsline#1#2#3{%
+    \expandafter\ifx\csname @pendente@#1\endcsname\@empty
+      \global\expandafter\let\csname @pendente@#1\endcsname\relax
+      \addtocontents{#1}{\protect\@titulonalista{\@tituloparalistas}}%
+    \fi
+    \@addcontentslineorig{#1}{#2}{#3}}
+  % Números únicos para os links internos (Figura 1 existe em cada artigo)
+  \AtBeginDocument{%
+    \renewcommand{\theHfigure}{\thechapter.\arabic{figure}}%
+    \renewcommand{\theHtable}{\thechapter.\arabic{table}}%
+    \renewcommand{\theHquadro}{\thechapter.\arabic{quadro}}%
+    \providecommand{\theHhipotese}{}%
+    \renewcommand{\theHhipotese}{\thechapter.\arabic{hipotese}}}
+  % Apêndices: grupo próprio nas listas
+  \let\@apendicesenvorig\apendicesenv
+  \def\apendicesenv{\@apendicesenvorig\@marcarlistas{\apendicesname}}
+\fi
 % Referências de cada parte incluída com \include (formato de artigos).
 % Cada parte gera seu próprio .aux; \referencias grava um arquivo <nome>-ref.aux
 % com as citações das partes indicadas, que o BibTeX processa separadamente
@@ -564,6 +600,11 @@
       \phantomsection
       \addcontentsline{toc}{section}{\bibname}}}%
   \SingleSpacing
+  % Obra listada em mais de uma parte: âncora do link só na primeira lista
+  \let\@anchorstartorig\hyper@anchorstart
+  \def\hyper@anchorstart##1{\@ifundefined{@ancora@##1}%
+    {\global\@namedef{@ancora@##1}{}\@anchorstartorig{##1}}%
+    {\@anchorstartorig{##1.\@refnome}}}%
   \@input@{\@refnome.bbl}%
   \endgroup
   \fi}

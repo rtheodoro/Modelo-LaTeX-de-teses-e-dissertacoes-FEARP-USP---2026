@@ -4,7 +4,7 @@
 % Figuras em figuras/tese2/ e tabelas em tabelas/tese2/.
 % Rótulos com o prefixo t2:.
 
-\artigo{Título do segundo artigo}%
+\artigo[Artigo 2: título curto]{Título do segundo artigo}%
 {\lipsum[1]}%
 {Palavra-chave 1. Palavra-chave 2. Palavra-chave 3}
 \label{art:tese2}
@@ -42,7 +42,19 @@
 \capitulo{Resultados}
 \label{t2:resultados}
 
-\lipsum[11-12]
+\lipsum[11] Tabela~\ref{t2:tab-exemplo} e Figura~\ref{t2:fig-exemplo}.
+
+\input{tabelas/tese2/tab_exemplo}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.5\linewidth]{example-image-c}
+  \caption{Título da figura do segundo artigo}
+  \label{t2:fig-exemplo}
+  \fonte{Elaborado pelo autor.}
+\end{figure}
+
+\lipsum[12]
 
 \capitulo{Conclusão}
 \label{t2:conclusao}
