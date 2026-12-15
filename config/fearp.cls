@@ -358,6 +358,70 @@
 \renewcommand{\imprimirprograma}{Programa de Pós-graduação em Controladoria e Contabilidade}
 }
 
+
+\DeclareOption{rad}{
+\renewcommand{\imprimiruniversidade}{Universidade de São Paulo}
+\renewcommand{\imprimirdepartamento}{Departamento de Administração}
+\renewcommand{\imprimirfaculdade}{Faculdade de Economia, Administração e Contabilidade de Ribeirão~Preto}
+\renewcommand{\imprimirprograma}{\makebox[\widthof{XXXXXXXXXX}][c]{}}
+}
+
+\DeclareOption{rec}{
+\renewcommand{\imprimiruniversidade}{Universidade de São Paulo}
+\renewcommand{\imprimirdepartamento}{Departamento de Economia}
+\renewcommand{\imprimirfaculdade}{Faculdade de Economia, Administração e Contabilidade de Ribeirão~Preto}
+\renewcommand{\imprimirprograma}{\makebox[\widthof{XXXXXXXXXX}][c]{}}
+}
+
+\DeclareOption{rcc}{
+\renewcommand{\imprimiruniversidade}{Universidade de São Paulo}
+\renewcommand{\imprimirdepartamento}{Departamento de Contabilidade}
+\renewcommand{\imprimirfaculdade}{Faculdade de Economia, Administração e Contabilidade de Ribeirão~Preto}
+\renewcommand{\imprimirprograma}{\makebox[\widthof{XXXXXXXXXX}][c]{}}
+}
+
+\DeclareOption{eac}{
+\renewcommand{\imprimiruniversidade}{Universidade de São Paulo}
+\renewcommand{\imprimirdepartamento}{Departamento de Contabilidade e Atuária}
+\renewcommand{\imprimirfaculdade}{Faculdade de Economia, Administração e Contabilidade}
+\renewcommand{\imprimirprograma}{\makebox[\widthof{XXXXXXXXXX}][c]{}}
+}
+
+\DeclareOption{eae}{
+\renewcommand{\imprimiruniversidade}{Universidade de São Paulo}
+\renewcommand{\imprimirdepartamento}{Departamento de Economia}
+\renewcommand{\imprimirfaculdade}{Faculdade de Economia, Administração e Contabilidade}
+\renewcommand{\imprimirprograma}{\makebox[\widthof{XXXXXXXXXX}][c]{}}
+}
+
+\DeclareOption{ead}{
+\renewcommand{\imprimiruniversidade}{Universidade de São Paulo}
+\renewcommand{\imprimirdepartamento}{Departamento de Administração}
+\renewcommand{\imprimirfaculdade}{Faculdade de Economia, Administração e Contabilidade}
+\renewcommand{\imprimirprograma}{\makebox[\widthof{XXXXXXXXXX}][c]{}}
+}
+
+\DeclareOption{ppgao}{
+\renewcommand{\imprimiruniversidade}{Universidade de São Paulo}
+\renewcommand{\imprimirdepartamento}{Departamento de Administração}
+\renewcommand{\imprimirfaculdade}{Faculdade de Economia, Administração e Contabilidade de Ribeirão~Preto}
+\renewcommand{\imprimirprograma}{Programa de Pós-graduação em Administração de Organizações}
+}
+
+\DeclareOption{ppgcc}{
+\renewcommand{\imprimiruniversidade}{Universidade de São Paulo}
+\renewcommand{\imprimirdepartamento}{Departamento de Contabilidade}
+\renewcommand{\imprimirfaculdade}{Faculdade de Economia, Administração e Contabilidade de Ribeirão~Preto}
+\renewcommand{\imprimirprograma}{Programa de Pós-graduação em Controladoria e Contabilidade}
+}
+
+\DeclareOption{ppge}{
+\renewcommand{\imprimiruniversidade}{Universidade de São Paulo}
+\renewcommand{\imprimirdepartamento}{Departamento de Economia}
+\renewcommand{\imprimirfaculdade}{Faculdade de Economia, Administração e Contabilidade de Ribeirão~Preto}
+\renewcommand{\imprimirprograma}{Programa de Pós-graduação em Economia -- Área: Economia Aplicada}
+}
+
 % -------------------------------------
 %   Contador de  hipóteses
 % -------------------------------------
