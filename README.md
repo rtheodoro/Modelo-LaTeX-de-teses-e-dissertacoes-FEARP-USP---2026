@@ -24,7 +24,24 @@ A FEA-RP aceita dois formatos, escolhidos pela opção da classe na primeira lin
 | Conclusão geral | — | `conclusao_geral.tex` |
 | Referências finais | Todas as citações | Introdução geral + conclusão geral |
 
-Em `tese1.tex` e `tese2.tex`, usar `\capitulo`, `\secao` e `\subsecao` no lugar de `\chapter`, `\section` e `\subsection`. No formato tradicional eles viram capítulos e seções; no de artigos, seções e subseções dentro do capítulo de cada artigo. Assim, o mesmo `tese1.tex` serve aos dois formatos. O título e o resumo do artigo (`\artigo{...}{...}{...}`) e suas referências (`\referencias{tese1}`) só aparecem no formato de artigos.
+### Níveis de título
+
+Em `tese1.tex` e `tese2.tex`, usar `\capitulo`, `\secao` e `\subsecao` no lugar de `\chapter`, `\section` e `\subsection`. Esses comandos, definidos em `config/fearp.cls`, mudam de nível conforme o formato:
+
+| Comando em `teseN.tex` | Formato tradicional | Formato de artigos |
+|---|---|---|
+| `\artigo{...}` | (ignorado) | `\chapter` (título do artigo) |
+| `\capitulo` | `\chapter` (1 INTRODUÇÃO) | `\section` (2.1 Introdução) |
+| `\secao` | `\section` | `\subsection` |
+| `\subsecao` | `\subsection` | `\subsubsection` |
+
+No formato de artigos, cada artigo já é um capítulo, criado por `\artigo`; por isso os títulos internos descem um nível. Assim, o mesmo `tese1.tex` serve aos dois formatos sem edição. Usar `\chapter` ou `\section` diretamente nesses arquivos deixa a hierarquia certa em um formato e errada no outro.
+
+As versões sem número e sem entrada no sumário também funcionam: `\capitulo*`, `\secao*` e `\subsecao*`. Um título sem número dentro de uma seção deve usar o comando do nível abaixo dela (dentro de `\secao{...}`, usar `\subsecao*{...}`).
+
+`introducao_geral.tex` e `conclusao_geral.tex` só entram no formato de artigos e usam `\chapter` diretamente.
+
+O título e o resumo do artigo (`\artigo{...}{...}{...}`) e suas referências (`\referencias{tese1}`) só aparecem no formato de artigos.
 
 No formato de artigos, cada parte é incluída com `\include` e gera um arquivo `<parte>-ref.aux`, que o BibTeX processa separadamente. O latexmk (usado pelo Overleaf) faz isso automaticamente; compilando à mão, rodar `bibtex` em cada `*-ref.aux`.
 
