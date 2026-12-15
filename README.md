@@ -96,7 +96,11 @@ LaTeX Project Public License (LPPL), versão 1.3 ou posterior, conforme `config/
 
 ## Autor
 Ricardo Theodoro
+
 E-mail: rtheodoro@usp.br
+
 LinkedIn: [https://www.linkedin.com/in/rtheodoro/](https://www.linkedin.com/in/rtheodoro/)
+
 Twitter: [https://x.com/rxtheodoro](https://x.com/rxtheodoro)
+
 Github: [https://github.com/rtheodoro](https://github.com/rtheodoro)
