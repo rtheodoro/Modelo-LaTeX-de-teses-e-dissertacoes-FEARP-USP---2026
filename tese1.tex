@@ -4,7 +4,8 @@
 % Formato tradicional: este arquivo é o trabalho inteiro.
 % Formato de artigos: este arquivo é o primeiro artigo.
 % Figuras em figuras/tese1/ e tabelas em tabelas/tese1/.
-% Usar \capitulo, \secao e \subsecao (ver main.tex) e rótulos com o prefixo
+% Usar \capitulo, \secao e \subsecao (definidos em config/fearp.cls; ver
+% README) e rótulos com o prefixo
 % t1: para não repetir rótulos de outros artigos.
 
 % Título e resumo do artigo (ignorados no formato tradicional)
@@ -17,7 +18,7 @@
 \capitulo{Introdução}
 \label{t1:introducao}
 
-\subsubsection*{Citações}
+\secao*{Citações}
 
 Citação indireta, com autor e ano entre parênteses: \cite{hotelling_stability_1929}.
 
@@ -33,7 +34,7 @@ Citação direta com mais de três linhas, com recuo de 4 cm e fonte menor:
 Texto da citação direta longa, transcrito do original. Texto da citação direta longa, transcrito do original. Texto da citação direta longa, transcrito do original \cite[p.~41]{hotelling_stability_1929}.
 \end{citacao}
 
-\subsubsection*{Notas de rodapé e listas}
+\secao*{Notas de rodapé e listas}
 
 Texto com nota de rodapé\footnote{Texto da nota de rodapé.}. Exemplo de lista:
 
@@ -86,13 +87,45 @@ As hipóteses~\ref{t1:hip-1} e~\ref{t1:hip-2} são testadas conforme a Seção~\
 \secao{Dados e período de análise}
 \label{t1:dados}
 
-\subsection*{Equações e fórmulas}
+\subsecao*{Equações e fórmulas}
 
 As  equações  e  fórmulas  aparecem  destacadas  no  texto,  de  modo  a  facilitar  sua leitura. Na sequência normal do texto, é permitido o uso de uma entrelinha maior que comporte seus  elementos  (expoentes,  índices  e  outros).  Quando  destacadas  do  parágrafo,  são centralizadas e, se necessário, deve-se numerá-las. Quando fragmentadas em mais de uma linha, por falta de espaço, devem ser interrompidas antes do sinal de igualdade ou depois dos sinais de adição, subtração, multiplicação e divisão.
 
-Exemplo:
+Exemplos:
 
-\subsubsection*{Tabela}
+Fórmula no texto, sem numeração: a média amostral é $\bar{x} = \frac{1}{n}\sum_{i=1}^{n} x_i$.
+
+Equação destacada e numerada, referenciada no texto como Equação~\eqref{t1:eq-media}:
+
+\begin{equation}
+  \bar{x} = \frac{1}{n}\sum_{i=1}^{n} x_i
+  \label{t1:eq-media}
+\end{equation}
+
+Equação longa, dividida em duas linhas depois do sinal de adição, com um único número (Equação~\eqref{t1:eq-longa}):
+
+\begin{equation}
+  \begin{split}
+    \ln y_{it} = {} & \beta_0 + \beta_1 x_{1it} + \beta_2 x_{2it} + \beta_3 x_{3it} + {} \\
+                    & \beta_4 x_{4it} + \mu_i + \lambda_t + \varepsilon_{it}
+  \end{split}
+  \label{t1:eq-longa}
+\end{equation}
+
+Conjunto de equações alinhadas pelo sinal de igualdade, cada uma com seu número (Equações~\eqref{t1:eq-logit} e~\eqref{t1:eq-logistica}):
+
+\begin{align}
+  \Pr(y_{it} = 1 \mid x_{it}) &= \Lambda(\beta_0 + \beta_1 x_{it}) \label{t1:eq-logit} \\
+  \Lambda(z)                  &= \frac{e^{z}}{1 + e^{z}}           \label{t1:eq-logistica}
+\end{align}
+
+Equação destacada sem numeração, quando não for citada no texto:
+
+\[
+  \sigma^2 = \frac{1}{n - 1}\sum_{i=1}^{n} \left(x_i - \bar{x}\right)^2
+\]
+
+\subsecao*{Tabela}
 
 `` Forma não discursiva de apresentar informações das quais o dado numérico se destaca como informação central. Na sua forma identificam-se espaços e elementos''.
 
@@ -110,7 +143,7 @@ As tabelas geradas pelos scripts ficam em \texttt{tabelas/tese1/} e são incluí
 
 \input{tabelas/tese1/tab_exemplo}
 
-\subsubsection*{Quadro}
+\subsecao*{Quadro}
 
 Quadros apresentam informações textuais, como o Quadro~\ref{t1:qua-exemplo}.
 
@@ -140,7 +173,7 @@ Texto sobre os procedimentos de análise.
 \secao{Seção de resultados}
 \label{t1:resultados-1}
 
-\subsubsection*{Figura}
+\subsecao*{Figura}
 
 As   ilustrações   compreendem   desenhos,   esquemas,   fluxogramas,   fotografias, gráficos,  mapas,  organogramas,  plantas,  quadros,  retratos  e  outros. Sua  identificação aparece  na  parte  superior,  precedida  da  palavra  designativa,  seguida  de  seu  número  de ordem  de  ocorrência  no  texto,  em  algarismos  arábicos,  do  respectivo  título  explicativo  de forma breve e clara, dispensando consulta ao texto e à fonte.
 
@@ -159,7 +192,7 @@ As figuras ficam em \texttt{figuras/tese1/}, como a Figura~\ref{t1:fig-exemplo}.
   \fonte{Elaborado pelo autor.}
 \end{figure}
 
-\subsubsection*{Figura com painéis}
+\subsecao*{Figura com painéis}
 
 Exemplo de figura com dois painéis (Figura~\ref{t1:fig-paineis}).
 

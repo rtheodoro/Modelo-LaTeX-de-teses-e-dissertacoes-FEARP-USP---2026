@@ -1,0 +1,20 @@
+\begin{table}[H]
+  \centering
+  \caption{Título da tabela do apêndice}
+  \label{t1:tab-apendice}
+  \footnotesize
+  \setlength{\tabcolsep}{3pt}
+  \resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+  \begin{tabular}{lrrr}
+    \hline
+    & \multicolumn{3}{c}{Grupo} \\ \cline{2-4}
+    Variável & A & B & C \\
+    \hline
+    Variável 1 & 0,00 & 0,00 & 0,00 \\
+    Variável 2 & 0,00 & 0,00 & 0,00 \\
+    \hline
+  \end{tabular}%
+  }
+  \par\vspace{2pt}
+  \parbox{\linewidth}{\footnotesize Nota: notas explicativas da tabela. \newline Fonte: elaboração própria com dados de [fonte].}
+\end{table}
